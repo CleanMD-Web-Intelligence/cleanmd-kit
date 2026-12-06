@@ -2,11 +2,18 @@
 
 Production-ready zero-dependency SDKs, TypeScript types, MCP server, Google Sheets add-on, and n8n starter workflows for the **CleanMD Web Intelligence & Crawl API** (`https://clean-md.apis.party`).
 
+## Quick Links
+- **Live Playground & Instant Free 1,000-Call Trial Key:** https://clean-md.apis.party/#trial
+- **Hosted Streamable MCP Endpoint (15 free hourly calls/IP):** `https://clean-md.apis.party/mcp` (`/.well-known/mcp.json`)
+- **Zero-Signup USDC Pay-Per-Use (`x402` Base & Polygon):** https://clean-md.apis.party/x402/docs
+- **Verified Lead Lists & CSV Bundles:** https://clean-md.apis.party/lists (code `FOUNDING30` = 30% off)
+
 ## Authentication
 
 | Integration Mode | Header / Env Variable | Base URL |
 | :--- | :--- | :--- |
 | **Direct Key** *(Recommended)* | `X-API-Key: cmd_live_...` or `Authorization: Bearer cmd_live_...` (`CLEANMD_API_KEY`) | `https://clean-md.apis.party` |
+| **x402 USDC Pay-Per-Call** | `PAYMENT-SIGNATURE` / `X-PAYMENT` (Base & Polygon USDC) | `https://clean-md.apis.party/x402` |
 | **RapidAPI** | `X-RapidAPI-Key` + `X-RapidAPI-Host` (`RAPIDAPI_KEY` + `RAPIDAPI_HOST`) | `https://<your-rapidapi-host>` |
 
 Override the base URL anytime with `CLEANMD_BASE_URL` (e.g. for self-hosted `http://127.0.0.1:8008`).
