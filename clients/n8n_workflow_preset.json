@@ -1,0 +1,78 @@
+{
+  "name": "CleanMD Web Intelligence Starter (Batch Intel + Multi-Page RAG Crawl)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://clean-md.apis.party/v1/intel",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-API-Key", "value": "={{ $env.CLEANMD_API_KEY }}" },
+            { "name": "Accept", "value": "application/json" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "User-Agent", "value": "CleanMD-n8n/1.3 (+https://clean-md.apis.party)" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domains\": [\"stripe.com\", \"iana.org\"],\n  \"cache_only\": false\n}",
+        "options": { "timeout": 25000 }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "name": "Batch Enrich Domains (CleanMD)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://clean-md.apis.party/v1/crawl",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-API-Key", "value": "={{ $env.CLEANMD_API_KEY }}" },
+            { "name": "Accept", "value": "application/json" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "User-Agent", "value": "CleanMD-n8n/1.3 (+https://clean-md.apis.party)" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"url\": \"https://iana.org\",\n  \"max_pages\": 3,\n  \"include_intel\": true,\n  \"include_pages\": false,\n  \"chunk_tokens\": 300\n}",
+        "options": { "timeout": 25000 }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "name": "Crawl Site for RAG Chunks (CleanMD)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          { "node": "Batch Enrich Domains (CleanMD)", "type": "main", "index": 0 },
+          { "node": "Crawl Site for RAG Chunks (CleanMD)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

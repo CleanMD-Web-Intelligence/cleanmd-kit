@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cleanmd": {
+      "command": "python3",
+      "args": ["/ABS/PATH/TO/mcp_server.py"],
+      "env": {
+        "CLEANMD_API_KEY": "cmd_live_PASTE_YOUR_KEY"
+      }
+    }
+  }
+}
